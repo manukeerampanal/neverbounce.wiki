@@ -1,0 +1,39 @@
+=head1 Error Handling
+
+You can identify error from the response hash you receive when a function is being called. To make sure your request is a success, check the value for the parameter C<resp_status>. It will be B<success>, if your request processed succesfully. If it's B<error>, Then your request has failed to processed. You can find the error data from the response.
+
+The response will be as follows when an error occur:
+
+    (
+        resp_status          =>  'error', 
+        data            =>  {
+            error               => __, # defiens error type
+            error_description   => __  # Describes the reson for the error
+        },
+        request_data    =>  __  # this contains Dumper() value of HTTP request - response between the neverbounce.com and requesting server
+    )
+
+The parameter C<request_data> will be filled with value when the request is passed to never bounce. Else it will be left blank. It will be mostly left bank only when you missed some mandatory values.
+
+There is a condition when the module returns nothing. It will be occured when you call the method C<neverbounce->new()> and there the method faces following situations :
+
+=over 4
+
+=item 1
+
+Failed to establish the connection with neverbounce.com
+
+=item 2
+
+Connection established but no data retrived from neverbounce.com
+
+=item 3
+
+Values provided for C<api_username> and C<api_secret_key> are invalid or expired.
+
+=back
+
+In this case you can find the error in your server error logs (I<if it's present>);
+
+
+
